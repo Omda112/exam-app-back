@@ -2,5 +2,5 @@
 import app from "../src/app.js";
 
 export default function handler(req, res) {
-  return app(req, res); // مفيش app.listen هنا
+  return app(req, res); 
 }

@@ -2,6 +2,7 @@ import connectionDB from "./DB/connectionDB.js";
 import cors from "cors";
 import diplomaRouter from "./modules/users/user.controller.js";
 import examsRouter from "./modules/exams/exam.service.js";
+import questionRouter from "./modules/questions/question.service.js";
 
 const bootstrap = async (app, express) => {
   app.use(cors());
@@ -10,6 +11,7 @@ const bootstrap = async (app, express) => {
   // وصل الراوترات
   app.use("/diplomas", diplomaRouter);
   app.use("/exams", examsRouter);
+  app.use("/questions", questionRouter);
 
   // اتّصال مونجو (مع كاش)
   await connectionDB().catch((err) => {
